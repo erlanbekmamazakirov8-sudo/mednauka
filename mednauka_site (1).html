@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="МедНаука — образовательный сайт о медицине, заболеваниях, лечении и нобелевских лауреатах с медицинским образованием.">
+<title>МедНаука — люди, открытия, здоровье</title>
+<style>
+:root{--bg:#f5f8fc;--ink:#17243a;--muted:#63718a;--blue:#2463eb;--teal:#13a89e;--card:#fff;--line:#e3eaf3;--navy:#10213b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:var(--blue)}button,input{font:inherit}.top{background:var(--navy);color:white;padding:14px max(22px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0a193333}
+.logo{font-size:20px;font-weight:850;letter-spacing:.3px}.logo span{color:#65ded1}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:#eaf2ff;text-decoration:none;font-size:14px}.nav a:hover{color:#75e1d6}
+.hero{background:linear-gradient(120deg,#10213b,#174a77 62%,#117e80);color:white;padding:74px 22px 68px}.hero-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.35fr .65fr;gap:35px;align-items:center}.eyebrow{color:#8ce9dd;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.08;margin:12px 0 18px;max-width:760px}.hero p{color:#d8e6f5;font-size:18px;max-width:680px}.hero-art{border:1px solid #ffffff33;border-radius:28px;padding:24px;background:#ffffff10;text-align:center}.hero-art .big{font-size:86px;line-height:1.2}.hero-art strong{display:block;font-size:18px}.hero-art small{color:#d5e7f4}
+.wrap{max-width:1160px;margin:auto;padding:48px 22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.section-head h2{font-size:30px;line-height:1.2;margin:0}.section-head p{color:var(--muted);margin:8px 0 0}.pill{display:inline-block;background:#e8f0ff;color:#2454ad;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:750}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}.toolbar input{flex:1;min-width:230px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:white;outline-color:var(--blue)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 13px;border-radius:999px;cursor:pointer}.filter.active,.filter:hover{background:var(--blue);color:white;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.person{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 24px #203b5c08;display:flex;flex-direction:column;min-height:275px}.person-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.avatar{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#dceaff,#d9f7f0);display:grid;place-items:center;font-size:26px}.year{font-size:12px;font-weight:800;color:#0c8e83;background:#e4f8f5;padding:6px 9px;border-radius:9px}.person h3{font-size:20px;margin:14px 0 2px}.meta{font-size:13px;color:var(--muted)}.person p{color:#46546b;font-size:14px;margin:12px 0 17px}.person button{margin-top:auto;align-self:start;border:0;background:#edf3ff;color:#1e56c4;border-radius:10px;padding:10px 13px;font-weight:750;cursor:pointer}.person button:hover{background:#dce8ff}
+.note{background:#fff8e8;border:1px solid #f2dfb6;border-radius:14px;padding:15px 18px;color:#6e5525;font-size:14px;margin-top:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.info h3{margin:0 0 8px;font-size:20px}.info p{color:#536178;margin:8px 0}.info ul{padding-left:20px;color:#536178;margin-bottom:0}.tag{font-size:12px;font-weight:800;color:#07877e}
+.disease-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.disease{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.disease .emoji{font-size:30px}.disease h3{margin:8px 0}.disease p{font-size:14px;color:#536178}.disease details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.disease summary{cursor:pointer;color:#2059c7;font-weight:750}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#10213b;color:white;padding:20px;border-radius:16px}.step b{font-size:25px;color:#70e0d4}.step h3{margin:5px 0}.step p{color:#d1deed;font-size:14px;margin:0}
+footer{background:#0c1a2e;color:#d4e0ee;padding:32px 22px;margin-top:35px}footer .inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer small{color:#9eb0c7}
+.modal{display:none;position:fixed;inset:0;background:#07172bd9;z-index:10;padding:20px;overflow:auto}.modal.show{display:grid;place-items:center}.modal-box{background:white;max-width:700px;width:100%;border-radius:20px;padding:28px;position:relative;margin:auto}.close{position:absolute;right:15px;top:12px;border:0;background:#edf2f8;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}.modal-box h2{margin:0 40px 8px 0}.modal-box p,.modal-box li{color:#526077}.sources a{display:inline-block;margin:5px 12px 0 0}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:white;border-radius:16px}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero-art{display:none}.grid,.disease-grid{grid-template-columns:repeat(2,1fr)}.nav{gap:10px}}
+@media(max-width:580px){.top{align-items:flex-start;flex-direction:column}.nav{gap:12px}.hero{padding:52px 20px}.wrap{padding:36px 18px}.grid,.disease-grid,.two,.steps{grid-template-columns:1fr}.section-head{display:block}.section-head h2{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">Мед<span>Наука</span> ✚</div>
+  <nav class="nav"><a href="#laureates">Учёные</a><a href="#medicine">Медицина</a><a href="#diseases">Болезни</a><a href="#learn">Как изучать</a></nav>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div><div class="eyebrow">Наука • открытия • здоровье</div><h1>Истории людей, которые изменили медицину</h1><p>Узнавай о врачах-исследователях, Нобелевских открытиях, заболеваниях и принципах современной медицины — простым и понятным языком.</p></div>
+  <div class="hero-art"><div class="big">🧬</div><strong>Знание спасает жизни</strong><small>Наука начинается с любопытства</small></div>
+ </div>
+</section>
+<main>
+<section class="wrap" id="laureates">
+ <div class="section-head"><div><span class="pill">ГАЛЕРЕЯ ЛАУРЕАТОВ</span><h2>Врачи и учёные — Нобелевские лауреаты</h2><p>Подборка известных лауреатов, имевших медицинское образование.</p></div></div>
+ <div class="toolbar"><input id="search" type="search" placeholder="Найти учёного или открытие…"><div class="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="infection">Инфекции</button><button class="filter" data-filter="hormone">Гормоны</button><button class="filter" data-filter="brain">Нервная система</button><button class="filter" data-filter="cancer">Онкология</button></div></div>
+ <div class="grid" id="people"></div>
+ <div class="note"><b>Важно:</b> это стартовая подборка, а не полный список всех лауреатов. Нобелевскую премию по физиологии и медицине получают не только врачи: среди лауреатов есть биологи, химики и другие исследователи. В карточках указано, где речь именно о медицинском образовании.</div>
+</section>
+<section class="wrap" id="medicine">
+ <div class="section-head"><div><span class="pill">ОСНОВЫ</span><h2>Что изучает медицина?</h2><p>Медицина объединяет знания о здоровье, профилактике, диагностике и лечении заболеваний.</p></div></div>
+ <div class="two">
+  <article class="info"><div class="tag">01 • ПРОФИЛАКТИКА</div><h3>Предупредить болезнь</h3><p>Вакцинация, чистая вода, гигиена, безопасная среда и регулярные медицинские осмотры помогают снижать риск многих заболеваний.</p></article>
+  <article class="info"><div class="tag">02 • ДИАГНОСТИКА</div><h3>Понять причину</h3><p>Врач собирает жалобы и историю здоровья, проводит осмотр и при необходимости назначает анализы или инструментальные исследования.</p></article>
+  <article class="info"><div class="tag">03 • ЛЕЧЕНИЕ</div><h3>Выбрать подход</h3><p>Лечение зависит от причины и особенностей заболевания. Оно может включать лекарства, процедуры, операции, реабилитацию или наблюдение.</p></article>
+  <article class="info"><div class="tag">04 • ИССЛЕДОВАНИЯ</div><h3>Проверить доказательства</h3><p>Новые методы изучают в лабораториях и клинических исследованиях, чтобы оценить их пользу, риски и безопасность.</p></article>
+ </div>
+</section>
+<section class="wrap" id="diseases">
+ <div class="section-head"><div><span class="pill">МЕДИЦИНСКИЙ СПРАВОЧНИК</span><h2>Болезни и важные открытия</h2><p>Краткое знакомство с несколькими заболеваниями, связанными с открытиями лауреатов.</p></div></div>
+ <div class="disease-grid">
+  <article class="disease"><div class="emoji">🦟</div><h3>Малярия</h3><p>Инфекционное заболевание, вызываемое паразитами Plasmodium. Передаётся человеку через укусы инфицированных комаров рода Anopheles.</p><details><summary>Как предупреждают и лечат?</summary><p>Профилактика включает защиту от комаров и меры общественного здравоохранения. Лечение подбирают по виду паразита, региону и состоянию пациента; применяют специальные противомалярийные препараты.</p></details></article>
+  <article class="disease"><div class="emoji">🦠</div><h3>Бактериальные инфекции</h3><p>Возникают, когда болезнетворные бактерии попадают в организм и размножаются. Разные бактерии вызывают разные заболевания.</p><details><summary>Как лечат?</summary><p>Некоторые бактериальные инфекции лечат антибиотиками. Выбор препарата зависит от возбудителя и медицинской оценки. Антибиотики не лечат вирусные инфекции и не должны приниматься без назначения специалиста.</p></details></article>
+  <article class="disease"><div class="emoji">🧫</div><h3>Язвенная болезнь</h3><p>Повреждение слизистой оболочки желудка или двенадцатиперстной кишки. Важная причина — бактерия Helicobacter pylori; существуют и другие причины.</p><details><summary>Как лечат?</summary><p>Если выявлена H. pylori, врач может назначить сочетание нескольких лекарств, включая антибиотики и препараты, снижающие кислотность. Схема зависит от клинической ситуации.</p></details></article>
+  <article class="disease"><div class="emoji">🧬</div><h3>ВПЧ и рак шейки матки</h3><p>Некоторые типы вируса папилломы человека (ВПЧ) могут вызывать изменения клеток, которые со временем способны привести к раку.</p><details><summary>Профилактика и помощь</summary><p>Вакцинация против ВПЧ и рекомендованный скрининг помогают предотвращать многие случаи рака шейки матки. Тактику обследования и лечения определяет медицинский специалист.</p></details></article>
+  <article class="disease"><div class="emoji">🩸</div><h3>Сахарный диабет 1-го типа</h3><p>Иммунная система ошибочно повреждает клетки поджелудочной железы, вырабатывающие инсулин. Организму становится необходим инсулин извне.</p><details><summary>Как контролируют?</summary><p>Основой лечения является инсулинотерапия и регулярный контроль уровня глюкозы при поддержке медицинской команды. План подбирается индивидуально.</p></details></article>
+  <article class="disease"><div class="emoji">🧠</div><h3>Заболевания нервной системы</h3><p>Это большая группа состояний, затрагивающих головной и спинной мозг, нервы и мышцы. Причины и проявления очень разнообразны.</p><details><summary>Почему важны исследования?</summary><p>Изучение нервных клеток и факторов их роста помогает понять развитие нервной системы и некоторые нарушения. Конкретное лечение зависит от диагноза.</p></details></article>
+ </div>
+ <div class="note">Информация предназначена для обучения и не заменяет консультацию врача. Не ставь себе диагноз и не начинай лечение по материалам сайта.</div>
+</section>
+<section class="wrap" id="learn">
+ <div class="section-head"><div><span class="pill">НАУЧНЫЙ ПОДХОД</span><h2>Как медицина превращает идею в помощь людям</h2></div></div>
+ <div class="steps">
+  <div class="step"><b>1</b><h3>Наблюдение</h3><p>Учёные замечают закономерность и формулируют вопрос.</p></div>
+  <div class="step"><b>2</b><h3>Проверка</h3><p>Гипотезу проверяют исследованиями, анализируют результаты и ограничения.</p></div>
+  <div class="step"><b>3</b><h3>Практика</h3><p>Если метод доказал пользу и безопасность, его могут внедрять в медицинскую практику.</p></div>
+ </div>
+ <div class="info" style="margin-top:18px"><h3>Почему Нобелевская премия важна?</h3><p>Премия по физиологии или медицине отмечает открытия, которые внесли значительный вклад в понимание живых организмов и здоровья человека. Она не означает, что лауреат лично изобрёл универсальное лекарство от всех болезней.</p></div>
+</section>
+<section class="wrap sources">
+ <div class="section-head"><div><span class="pill">ПРОВЕРЕННЫЕ ИСТОЧНИКИ</span><h2>Где читать дальше</h2><p>Для проверки дат, формулировок премий и медицинской информации.</p></div></div>
+ <div class="info">
+  <p><a href="https://www.nobelprize.org/prizes/medicine/" target="_blank" rel="noopener">NobelPrize.org — лауреаты по физиологии и медицине</a></p>
+  <p><a href="https://www.nih.gov/about-nih/nih-almanac/nobel-laureates" target="_blank" rel="noopener">National Institutes of Health — учёные-лауреаты</a></p>
+  <p><a href="https://www.who.int/health-topics/malaria" target="_blank" rel="noopener">ВОЗ — малярия</a> · <a href="https://www.who.int/health-topics/human-papillomavirus" target="_blank" rel="noopener">ВОЗ — ВПЧ</a></p>
+  <p><a href="https://www.who.int/health-topics/diabetes" target="_blank" rel="noopener">ВОЗ — диабет</a> · <a href="https://www.who.int/health-topics/antimicrobial-resistance" target="_blank" rel="noopener">ВОЗ — устойчивость к противомикробным препаратам</a></p>
+ </div>
+</section>
+</main>
+<footer><div class="inner"><div><b>МедНаука ✚</b><br><small>Образовательный проект о медицине и научных открытиях.</small></div><small>Создано для изучения науки • Материалы не заменяют медицинскую помощь.</small></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="close" id="close" aria-label="Закрыть">×</button><div id="modalContent"></div></div></div>
+<script>
+const people = [
+ {name:"Александр Флеминг",year:1945,field:"infection",area:"Бактериология",icon:"🧫",short:"Врач и бактериолог, один из первооткрывателей пенициллина.",prize:"Нобелевская премия 1945 года совместно с Эрнстом Чейном и Говардом Флори — за открытие пенициллина и его лечебного действия при инфекционных заболеваниях.",bio:"Флеминг получил медицинское образование и работал врачом, а затем исследователем. В 1928 году он заметил, что плесневый гриб подавляет рост некоторых бактерий. Его наблюдение стало отправной точкой для развития антибиотиков.",fact:"Пенициллин не стал результатом работы одного человека: превращение открытия в эффективное лекарство потребовало большой работы команды, включая Чейна и Флори.",link:"https://www.nobelprize.org/prizes/medicine/1945/fleming/facts/"},
+ {name:"Рональд Росс",year:1902,field:"infection",area:"Малярия",icon:"🦟",short:"Врач, доказавший роль комаров в передаче малярии.",prize:"Нобелевская премия 1902 года — за исследования малярии и показ того, как паразит попадает в организм.",bio:"Росс родился в Индии, получил медицинское образование в Лондоне и служил врачом. Его исследования помогли установить связь между малярийными паразитами и комарами.",fact:"Он был не только врачом и исследователем, но и писал стихи и занимался математическими моделями распространения малярии.",link:"https://www.nobelprize.org/prizes/medicine/1902/ross/facts/"},
+ {name:"Фредерик Бантинг",year:1923,field:"hormone",area:"Эндокринология",icon:"🩸",short:"Врач, сыгравший ключевую роль в открытии лечебного применения инсулина.",prize:"Нобелевская премия 1923 года совместно с Джоном Маклеодом — за открытие инсулина. Чарльз Бест и Джеймс Коллип также внесли важный вклад в эту работу.",bio:"Бантинг изучал медицину и работал хирургом. Исследования инсулина изменили перспективы людей с диабетом 1-го типа, для которых до этого заболевание часто было смертельно опасным.",fact:"Бантинг был одним из самых молодых лауреатов Нобелевской премии по физиологии или медицине на момент награждения.",link:"https://www.nobelprize.org/prizes/medicine/1923/banting/facts/"},
+ {name:"Барри Маршалл",year:2005,field:"infection",area:"Гастроэнтерология",icon:"🔬",short:"Австралийский врач, доказавший роль Helicobacter pylori в гастрите и язвенной болезни.",prize:"Нобелевская премия 2005 года совместно с Робином Уорреном — за открытие бактерии Helicobacter pylori и её роли при гастрите и язвенной болезни.",bio:"Маршалл получил медицинское образование и работал врачом. Вместе с патологом Робином Уорреном он помог изменить представления о причинах язвенной болезни: важную роль может играть бактериальная инфекция.",fact:"Их открытие изменило подход к язвенной болезни: вместо объяснения только стрессом и кислотностью врачи стали активно искать H. pylori.",link:"https://www.nobelprize.org/prizes/medicine/2005/marshall/facts/"},
+ {name:"Харальд цур Хаузен",year:2008,field:"cancer",area:"Вирусология и онкология",icon:"🧬",short:"Немецкий врач и исследователь, связавший определённые типы ВПЧ с раком шейки матки.",prize:"Половина Нобелевской премии 2008 года — за открытие роли вирусов папилломы человека в развитии рака шейки матки.",bio:"Цур Хаузен изучал медицину и исследовал связь вирусных инфекций с онкологическими заболеваниями. Его работа стала важной научной основой для профилактики рака шейки матки.",fact:"Его гипотеза долго встречала сомнения: учёным требовалось найти убедительные доказательства связи конкретных типов ВПЧ с опухолями.",link:"https://www.nobelprize.org/prizes/medicine/2008/hausen/facts/"},
+ {name:"Рита Леви-Монтальчини",year:1986,field:"brain",area:"Нейробиология",icon:"🧠",short:"Итальянская врач и нейробиолог, открывшая фактор роста нервов.",prize:"Нобелевская премия 1986 года совместно со Стэнли Коэном — за открытия факторов роста.",bio:"Она окончила медицинский факультет Туринского университета. Несмотря на ограничения для учёных еврейского происхождения в Италии во время фашистского режима, продолжала исследования в домашней лаборатории.",fact:"Она прожила более ста лет и стала символом научной настойчивости; до глубокой старости участвовала в научной и общественной жизни.",link:"https://www.nobelprize.org/prizes/medicine/1986/levi-montalcini/facts/"}
+];
+const grid=document.getElementById('people'), search=document.getElementById('search');
+let active='all';
+function render(){
+ const q=search.value.toLowerCase().trim();
+ const list=people.filter(p=>(active==='all'||p.field===active)&&(`${p.name} ${p.area} ${p.short} ${p.prize}`).toLowerCase().includes(q));
+ grid.innerHTML=list.length?list.map((p,i)=>`<article class="person"><div class="person-top"><div class="avatar">${p.icon}</div><span class="year">${p.year} • Нобель</span></div><h3>${p.name}</h3><div class="meta">${p.area} · медицинское образование</div><p>${p.short}</p><button data-name="${p.name}">Подробнее →</button></article>`).join(''):'<div class="empty">Ничего не найдено. Попробуй другое слово.</div>';
+ grid.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openPerson(b.dataset.name)));
+}
+function openPerson(name){
+ const p=people.find(x=>x.name===name);if(!p)return;
+ document.getElementById('modalContent').innerHTML=`<span class="pill">${p.year} • НОБЕЛЕВСКАЯ ПРЕМИЯ</span><h2 id="modalTitle">${p.icon} ${p.name}</h2><p><b>Область:</b> ${p.area}</p><p>${p.bio}</p><h3>За что получил премию?</h3><p>${p.prize}</p><h3>Интересный факт</h3><p>${p.fact}</p><p><a href="${p.link}" target="_blank" rel="noopener">Проверить биографию на NobelPrize.org ↗</a></p>`;
+ document.getElementById('modal').classList.add('show');
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;render()}));
+search.addEventListener('input',render);
+document.getElementById('close').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('show')});
+render();
+</script>
+</body></html>
